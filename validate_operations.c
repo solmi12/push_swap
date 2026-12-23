@@ -1,4 +1,16 @@
-static void	test_add_bottom(t_stack *current_s, int val)
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   validate_operations.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yichow <yichow@student.42heilbronn.de>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 17:20:30 by yichow            #+#    #+#             */
+/*   Updated: 2026/12/23 17:37:29 by yichow           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+void	test_add_bottom(t_stack *current_s, int val)
 {
 	t_node	*node;
 	t_node	*last;
@@ -25,7 +37,7 @@ static void	test_add_bottom(t_stack *current_s, int val)
 	current_s->size++;
 }
 
-static void	print_stacks(const char *label, t_process *process)
+void	print_stacks(const char *label, t_process *process)
 {
 	t_node	*current_n;
 	int		i;
@@ -50,7 +62,7 @@ static void	print_stacks(const char *label, t_process *process)
 	printf("\n\n");
 }
 
-static void	free_stack(t_stack *s)
+void	free_stack(t_stack *s)
 {
 	t_node	*current_n;
 	t_node	*next;
