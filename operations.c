@@ -1,118 +1,87 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   main.c                                             :+:      :+:    :+:   */
+/*   operations.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yichow <yichow@student.42heilbronn.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/23 17:20:30 by yichow            #+#    #+#             */
-/*   Updated: 2026/12/23 17:20:34 by yichow           ###   ########.fr       */
+/*   Created: 2026/12/23 17:20:12 by yichow            #+#    #+#             */
+/*   Updated: 2026/12/23 17:20:13 by yichow           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include "push_swap.h"
-#include "libft.h"
 
-static void	test_add_bottom(t_stack *current_s, int val)
+static int	rotate_stack(t_stack *stack)
 {
-	t_node	*node;
-	t_node	*last;
-
-	node = malloc(sizeof(t_node));
-	if (!node)
-		exit(1);
-	node->value = val;
-	node->index = 0;
-	if (current_s->size == 0)
-	{
-		node->next = node;
-		node->prev = node;
-		current_s->top = node;
-	}
-	else
-	{
-		last = current_s->top->prev;
-		node->next = current_s->top;
-		node->prev = last;
-		last->next = node;
-		current_s->top->prev = node;
-	}
-	current_s->size++;
+	if (!stack || stack->size < 2)
+		return (0);
+	stack->top = stack->top->next;
+	return (1);
 }
 
-static void	print_stacks(const char *label, t_process *process)
+static int	rev_rotate_stack(t_stack *stack)
 {
-	t_node	*current_n;
-	int		i;
-
-	printf("=== %s ===\n", label);
-	printf("A (%d): ", process->a.size);
-	current_n = process->a.top;
-	i = -1;
-	while (++i < process->a.size)
-	{
-		printf("%d ", current_n->value);
-		current_n = current_n->next;
-	}
-	printf("\nB (%d): ", process->b.size);
-	current_n = process->b.top;
-	i = -1;
-	while (++i < process->b.size)
-	{
-		printf("%d ", current_n->value);
-		current_n = current_n->next;
-	}
-	printf("\n\n");
+	if (!stack || stack->size < 2)
+		return (0);
+	stack->top = stack->top->prev;
+	return (1);
 }
 
-static void	free_stack(t_stack *s)
+void	op_ra(t_process *process)
 {
-	t_node	*current_n;
-	t_node	*next;
-	int		i;
-
-	current_n = s->top;
-	i = -1;
-	while (++i < s->size)
-	{
-		next = current_n->next;
-		free(current_n);
-		current_n = next;
-	}
-	s->top = NULL;
-	s->size = 0;
+	if (!rotate_stack(&process->a))
+		return ;
+	process->bench.ra++;
+	process->bench.total_ops++;
 }
 
-int	main(void)
+void	op_rb(t_process *process)
 {
-	t_process	process;
+	if (!rotate_stack(&process->b))
+		return ;
+	process->bench.rb++;
+	process->bench.total_ops++;
+}
 
-	ft_bzero(&process, sizeof(t_process));
-	test_add_bottom(&process.a, 10);
-	test_add_bottom(&process.a, 20);
-	test_add_bottom(&process.a, 30);
-	test_add_bottom(&process.b, 1);
-	test_add_bottom(&process.b, 2);
-	test_add_bottom(&process.b, 3);
-	print_stacks("Initial", &process);
-	op_ra(&process);
-	print_stacks("After ra (expect A: 20 30 10)", &process);
-	op_rb(&process);
-	print_stacks("After rb (expect B: 2 3 1)", &process);
-	op_rr(&process);
-	print_stacks("After rr (expect A: 30 10 20) & (expect B: 3 1 2)", &process);
-	op_rra(&process);
-	print_stacks("After rra (expect A: 20 30 10)", &process);
-	op_rrb(&process);
-	print_stacks("After rrb (expect B: 2 3 1)", &process);
-	op_rrr(&process);
-	print_stacks("After rrr (expect A: 10 20 30) & (expect B: 1 2 3)", &process);
-	printf("Counters -> total: %zu | ra:%zu rb:%zu rr:%zu rra:%zu rrb:%zu rrr:%zu\n",
-		process.bench.total_ops, process.bench.ra, process.bench.rb, process.bench.rr,
-		process.bench.rra, process.bench.rrb, process.bench.rrr
-		);
-	free_stack(&process.a);
-	free_stack(&process.b);
-	return (0);
+void	op_rr(t_process *process)
+{
+	int	rot_a;
+	int	rot_b;
+
+	rot_a = rotate_stack(&process->a);
+	rot_b = rotate_stack(&process->b);
+	if (!rot_a && !rot_b)
+		return ;
+	process->bench.rr++;
+	process->bench.total_ops++;
+}
+
+void	op_rra(t_process *process)
+{
+	if (!rev_rotate_stack(&process->a))
+		return ;
+	process->bench.rra++;
+	process->bench.total_ops++;
+}
+
+void	op_rrb(t_process *process)
+{
+	if (!rev_rotate_stack(&process->b))
+		return ;
+	process->bench.rrb++;
+	process->bench.total_ops++;
+}
+
+void	op_rrr(t_process *process)
+{
+	int	rot_a;
+	int	rot_b;
+
+	rot_a = rev_rotate_stack(&process->a);
+	rot_b = rev_rotate_stack(&process->b);
+	if (!rot_a && !rot_b)
+		return ;
+	process->bench.rrr++;
+	process->bench.total_ops++;
 }
