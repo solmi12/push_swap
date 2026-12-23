@@ -10,6 +10,7 @@ AR          = ar rcs
 
 # Source files
 SRCS        = operations.c \
+			validate_operations.c \
 			ft_isdigit.c\
 			input.c
 
