@@ -11,7 +11,9 @@ AR          = ar rcs
 # Source files
 SRCS        = operations.c \
 			validate_operations.c \
-			ft_isdigit.c\
+			ft_isdigit.c \
+			ft_bzero.c \
+			ft_split.c \
 			input.c
 
 # Object files
