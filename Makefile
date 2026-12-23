@@ -9,7 +9,9 @@ CFLAGS      = -Wall -Wextra -Werror
 AR          = ar rcs
 
 # Source files
-SRCS        = operations.c
+SRCS        = operations.c \
+			ft_isdigit.c\
+			input.c
 
 # Object files
 OFILES = $(SRCS:.c=.o)
