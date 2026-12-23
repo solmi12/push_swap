@@ -67,4 +67,7 @@ void	op_rb(t_process *process);
 void	op_rra(t_process *process);
 void	op_rrb(t_process *process);
 void	op_rrr(t_process *process);
+void	test_add_bottom(t_stack *current_s, int val);
+void	print_stacks(const char *label, t_process *process);
+void	free_stack(t_stack *s);
 #endif;
