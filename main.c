@@ -26,5 +26,34 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	free_stack(&a);
+	//Validate Operations
+	t_process	process;
+
+	ft_bzero(&process, sizeof(t_process));
+	test_add_bottom(&process.a, 10);
+	test_add_bottom(&process.a, 20);
+	test_add_bottom(&process.a, 30);
+	test_add_bottom(&process.b, 1);
+	test_add_bottom(&process.b, 2);
+	test_add_bottom(&process.b, 3);
+	print_stacks("Initial", &process);
+	op_ra(&process);
+	print_stacks("After ra (expect A: 20 30 10)", &process);
+	op_rb(&process);
+	print_stacks("After rb (expect B: 2 3 1)", &process);
+	op_rr(&process);
+	print_stacks("After rr (expect A: 30 10 20) & (expect B: 3 1 2)", &process);
+	op_rra(&process);
+	print_stacks("After rra (expect A: 20 30 10)", &process);
+	op_rrb(&process);
+	print_stacks("After rrb (expect B: 2 3 1)", &process);
+	op_rrr(&process);
+	print_stacks("After rrr (expect A: 10 20 30) & (expect B: 1 2 3)", &process);
+	printf("Counters -> total: %zu | ra:%zu rb:%zu rr:%zu rra:%zu rrb:%zu rrr:%zu\n",
+		process.bench.total_ops, process.bench.ra, process.bench.rb, process.bench.rr,
+		process.bench.rra, process.bench.rrb, process.bench.rrr
+		);
+	free_stack(&process.a);
+	free_stack(&process.b);
 	return (0);
 }
