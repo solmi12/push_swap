@@ -6,13 +6,31 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/23 17:17:22 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/24 12:41:45 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	fill_stack(t_stack **a, int argc, char **argv)
+int	valid_number(char *str)
+{
+	int	i;
+
+	i = 0;
+	if (str[i] == '-' || str[i] == '+')
+		i++;
+	if (!str[i])
+		return (0);
+	while (str[i])
+	{
+		if (!ft_isdigit(str[i]))
+			return (0);
+		i++;
+	}
+	return (1);
+}
+
+int	fill_stack(t_process **a, int argc, char **argv)
 {
 	int		i;
 	int		j;
@@ -58,24 +76,6 @@ static int	has_duplicate(t_stack *a, int value)
 	return (0);
 }
 
-int	valid_number(char *str)
-{
-	int	i;
-
-	i = 0;
-	if (str[i] == '-' || str[i] == '+')
-		i++;
-	if (!str[i])
-		return (0);
-	while (str[i])
-	{
-		if (!ft_isdigit(str[i]))
-			return (0);
-		i++;
-	}
-	return (1);
-}
-
 int	stack_add_back(t_stack **a, int value)
 {
 	t_stack	*new;
@@ -98,46 +98,3 @@ int	stack_add_back(t_stack **a, int value)
 	return (1);
 }
 
-void	free_split(char **c)
-{
-	int	i;
-
-	i = 0;
-	if (!c)
-		return ;
-	while (c[i])
-	{
-		free(c[i]);
-		i++;
-	}
-	free(c);
-}
-
-long	ft_atol(const char *str)
-{
-	long	result;
-	int		sign;
-	int		digit;
-
-	result = 0;
-	sign = 1;
-	while (*str == ' ' || (*str >= 9 && *str <= 13))
-		str++;
-	if (*str == '-' || *str == '+')
-	{
-		if (*str == '-')
-			sign = -1;
-		str++;
-	}
-	while (*str >= '0' && *str <= '9')
-	{
-		digit = *str - '0';
-		if (sign == 1 && result > (LONG_MAX - digit) / 10)
-			return (LONG_MAX);
-		if (sign == -1 && result > (LONG_MAX + 1L - digit) / 10)
-			return (LONG_MIN);
-		result = result * 10 + digit;
-		str++;
-	}
-	return (result * sign);
-}

@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/23 17:06:14 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/24 00:54:32 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,20 @@
 
 int	main(int argc, char **argv)
 {
-	t_stack	*a;
+	t_process	process;
 
-	a = NULL;
 	if (argc < 2)
 		return (0);
-	if (!fill_stack(&a, argc, argv))
+	ft_bzero(&process, sizeof(t_process));
+	if (!fill_stack(&process.a, argc, argv))
 	{
 		write(2, "Error\n", 6);
-		free_stack(&a);
+		free_stack(&process.a);
 		return (1);
 	}
-	free_stack(&a);
+	free_stack(&process.a);
 	//Validate Operations
-	t_process	process;
+	
 
 	ft_bzero(&process, sizeof(t_process));
 	test_add_bottom(&process.a, 10);
