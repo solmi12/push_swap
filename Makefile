@@ -1,7 +1,7 @@
 # Make builds a dependency tree starting from
 #the first rule (all : $(NAME)):
 
-NAME        = push_swap.a
+NAME        = push_swap
 # Compiler
 CC          = cc
 # Compiler flags
@@ -14,6 +14,8 @@ SRCS        = operations.c \
 			ft_isdigit.c \
 			ft_bzero.c \
 			ft_split.c \
+			main.c \
+			utils.c \
 			input.c
 
 # Object files
@@ -24,7 +26,7 @@ all: $(NAME)
 
 # Create static library push_swap.a
 $(NAME): $(OFILES)
-	$(AR) $(NAME) $(OFILES)
+	$(CC) $(CFLAGS) $(OFILES) -o $(NAME)
 
 # Compile .c files to .o files
 %.o: %.c push_swap.h

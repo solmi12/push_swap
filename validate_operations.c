@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   validate_operations.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yichow <yichow@student.42heilbronn.de>     +#+  +:+       +#+        */
+/*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 17:20:30 by yichow            #+#    #+#             */
-/*   Updated: 2026/12/23 17:37:29 by yichow           ###   ########.fr       */
+/*   Updated: 2026/12/24 12:45:32 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 void	test_add_bottom(t_stack *current_s, int val)
 {

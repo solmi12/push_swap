@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/24 00:52:44 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/24 13:15:58 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h>
+# include <stdio.h>
 
 typedef enum e_strategy
 {
@@ -69,6 +70,7 @@ typedef struct s_ps
 }	t_process;
 
 int		fill_stack(t_stack *a, int argc, char **argv);
+int		valid_number(char *str);
 int		stack_add_bottom(t_stack *s, int value);
 void	free_stack(t_stack *s);
 void	op_ra(t_process *process);

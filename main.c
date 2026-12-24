@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/24 00:54:32 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/24 12:49:08 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,12 +30,12 @@ int	main(int argc, char **argv)
 	
 
 	ft_bzero(&process, sizeof(t_process));
-	test_add_bottom(&process.a, 10);
-	test_add_bottom(&process.a, 20);
-	test_add_bottom(&process.a, 30);
-	test_add_bottom(&process.b, 1);
-	test_add_bottom(&process.b, 2);
-	test_add_bottom(&process.b, 3);
+	stack_add_bottom(&process.a, 10);
+	stack_add_bottom(&process.a, 20);
+	stack_add_bottom(&process.a, 30);
+	stack_add_bottom(&process.b, 1);
+	stack_add_bottom(&process.b, 2);
+	stack_add_bottom(&process.b, 3);
 	print_stacks("Initial", &process);
 	op_ra(&process);
 	print_stacks("After ra (expect A: 20 30 10)", &process);

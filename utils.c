@@ -6,9 +6,11 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/24 12:42:23 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/24 13:18:21 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+#include "push_swap.h"
 
 long	ft_atol(const char *str)
 {
@@ -29,10 +31,8 @@ long	ft_atol(const char *str)
 	while (*str >= '0' && *str <= '9')
 	{
 		digit = *str - '0';
-		if (sign == 1 && result > (LONG_MAX - digit) / 10)
-			return (LONG_MAX);
-		if (sign == -1 && result > (LONG_MAX + 1L - digit) / 10)
-			return (LONG_MIN);
+		if (result > 2147483648L)
+			return (sign * 2147483649L);
 		result = result * 10 + digit;
 		str++;
 	}

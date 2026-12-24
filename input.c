@@ -6,11 +6,28 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/24 12:41:45 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/24 13:18:52 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static int	has_duplicate(t_stack *a, int value)
+{
+	t_node	*n;
+	int		i;
+
+	n = a->top;
+	i = 0;
+	while (i < a->size)
+	{
+		if (n->value == value)
+			return (1);
+		n = n->next;
+		i++;
+	}
+	return (0);
+}
 
 int	valid_number(char *str)
 {
@@ -30,7 +47,7 @@ int	valid_number(char *str)
 	return (1);
 }
 
-int	fill_stack(t_process **a, int argc, char **argv)
+int	fill_stack(t_stack *a, int argc, char **argv)
 {
 	int		i;
 	int		j;
@@ -53,9 +70,9 @@ int	fill_stack(t_process **a, int argc, char **argv)
 			if (number < INT_MIN || number > INT_MAX)
 				return (free_split(c), 0);
 			value = (int)number;
-			if (has_duplicate(*a, value))
+			if (has_duplicate(a, value))
 				return (free_split(c), 0);
-			if (!stack_add_back(a, value))
+			if (!stack_add_bottom(a, value))
 				return (free_split(c), 0);
 			j++;
 		}
@@ -65,36 +82,29 @@ int	fill_stack(t_process **a, int argc, char **argv)
 	return (1);
 }
 
-static int	has_duplicate(t_stack *a, int value)
+int	stack_add_bottom(t_stack *s, int value)
 {
-	while (a)
-	{
-		if (a->value == value)
-			return (1);
-		a = a->next;
-	}
-	return (0);
-}
+	t_node	*node;
 
-int	stack_add_back(t_stack **a, int value)
-{
-	t_stack	*new;
-	t_stack	*node;
-
-	new = malloc(sizeof(t_stack));
-	if(!new)
+	node = malloc(sizeof(t_node));
+	if (!node)
 		return (0);
-	new->value = value;
-	new->next = NULL;
-	if(!*a)
-		*a = new;
+	node->value = value;
+	node->index = 0;
+	if (s->size == 0)
+	{
+		node->next = node;
+		node->prev = node;
+		s->top = node;
+	}
 	else
 	{
-		node = *a;
-		while(node->next)
-			node = node->next;
-		node->next = new;
+		node->next = s->top;
+		node->prev = s->top->prev;
+		s->top->prev->next = node;
+		s->top->prev = node;
 	}
+	s->size++;
 	return (1);
 }
 

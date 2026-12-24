@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: yichow <yichow@student.42heilbronn.de>     +#+  +:+       +#+        */
+/*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:31:39 by yichow            #+#    #+#             */
-/*   Updated: 2026/11/27 14:28:37 by yichow           ###   ########.fr       */
+/*   Updated: 2026/12/24 13:17:29 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "push_swap.h"
 
 static int	word_count(const char *str, char c);
 static char	*fill_word(const char *str, int start, int end);
