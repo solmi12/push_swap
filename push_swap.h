@@ -6,7 +6,7 @@
 /*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/24 13:15:58 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/27 23:24:30 by msoulmi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,6 +73,11 @@ int		fill_stack(t_stack *a, int argc, char **argv);
 int		valid_number(char *str);
 int		stack_add_bottom(t_stack *s, int value);
 void	free_stack(t_stack *s);
+void	op_ss(t_process *process);
+void	op_sa(t_process *process);
+void	op_sb(t_process *process);
+void	op_pa(t_process *process);
+void	op_pb(t_process *process);
 void	op_ra(t_process *process);
 void	op_rb(t_process *process);
 void	op_rr(t_process *process);
