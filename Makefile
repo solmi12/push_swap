@@ -12,6 +12,7 @@ AR          = ar rcs
 SRCS        = swap.c \
 			rvs_rotation.c \
 			rotation.c \
+			simple_algo.c \
 			push.c \			
 			validate_operations.c \
 			ft_isdigit.c \
