@@ -15,7 +15,7 @@
 static int	swap_stack(t_stack *stack)
 {
 	int	v;
-	int i;
+	int	i;
 
 	if (!stack || stack->size < 2)
 		return (0);
@@ -27,6 +27,7 @@ static int	swap_stack(t_stack *stack)
 	stack->top->next->index = i;
 	return (1);
 }
+
 void	op_sa(t_process *process)
 {
 	if (!swap_stack(&process->a))
