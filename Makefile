@@ -13,7 +13,8 @@ SRCS        = swap.c \
 			rvs_rotation.c \
 			rotation.c \
 			simple_algo.c \
-			compute_disorder.c \
+			compute_disord_idx.c \
+			print_benchmark.c \
 			push.c \			
 			validate_operations.c \
 			ft_isdigit.c \
