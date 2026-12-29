@@ -38,7 +38,7 @@ int	find_min_position(t_process  *process)
 	return (min_position);
 }
 
-void	rotate_min_top(t_process *process, int position)
+static void	rotate_min_top(t_process *process, int position)
 {
 	int	moves;
 
