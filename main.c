@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: msoulmi <msoulmi@student.42.fr>            +#+  +:+       +#+        */
+/*   By: yichow <yichow@student.42heilbronn.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/15 15:37:05 by msoulmi           #+#    #+#             */
-/*   Updated: 2026/12/27 23:29:45 by msoulmi          ###   ########.fr       */
+/*   Updated: 2026/12/29 18:44:30 by yichow           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,11 +25,18 @@ int	main(int argc, char **argv)
 		free_stack(&process.a);
 		return (1);
 	}
+	process.bench.disorder = compute_disorder(&process.a);
+	printf("disorder: %.2f%%\n", process.bench.disorder * 100.0);
+	assign_indices(&process.a);
+	process.bench.enabled = 1;
+	process.bench.strat_name = "Simple";
+	process.bench.complexity = "O(n^2)";
+	print_bench(&process);
 	free_stack(&process.a);
-	//Validate Operations
-	
-
-	ft_bzero(&process, sizeof(t_process));
+	free_stack(&process.b);
+	return (0);
+}
+/*
 	stack_add_bottom(&process.a, 10);
 	stack_add_bottom(&process.a, 20);
 	stack_add_bottom(&process.a, 30);
@@ -63,13 +70,4 @@ int	main(int argc, char **argv)
 	print_stacks("After sb (expect B: 2 1 3)", &process);
 	op_ss(&process);
 	print_stacks("After ss (expect A: 10 20 30 | B: 1 2 3)", &process);
-	printf("Counters -> total:%zu | sa:%zu sb:%zu ss:%zu pa:%zu pb:%zu"
-		" | ra:%zu rb:%zu rr:%zu rra:%zu rrb:%zu rrr:%zu\n",
-		process.bench.total_ops, process.bench.sa, process.bench.sb,
-		process.bench.ss, process.bench.pa, process.bench.pb,
-		process.bench.ra, process.bench.rb, process.bench.rr,
-		process.bench.rra, process.bench.rrb, process.bench.rrr);
-	free_stack(&process.a);
-	free_stack(&process.b);
-	return (0);
-}
+*/
