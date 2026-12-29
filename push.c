@@ -54,7 +54,7 @@ void	op_pa(t_process *process)
 	push_top(&process->a, pop_top(&process->b));
 	process->bench.pa++;
 	process->bench.total_ops++;
-  write(1, "pa\n", 3);
+    write(1, "pa\n", 3);
 }
 
 void	op_pb(t_process *process)
@@ -64,5 +64,5 @@ void	op_pb(t_process *process)
 	push_top(&process->b, pop_top(&process->a));
 	process->bench.pb++;
 	process->bench.total_ops++;
-  write(1, "pb\n", 3);
+    write(1, "pb\n", 3);
 }
