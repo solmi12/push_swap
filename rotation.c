@@ -26,7 +26,7 @@ void	op_ra(t_process *process)
 		return ;
 	process->bench.ra++;
 	process->bench.total_ops++;
-  write(1, "ra\n", 3);
+	write(1, "ra\n", 3);
 }
 
 void	op_rb(t_process *process)
@@ -35,7 +35,7 @@ void	op_rb(t_process *process)
 		return ;
 	process->bench.rb++;
 	process->bench.total_ops++;
-  write(1, "rb\n", 3);
+	write(1, "rb\n", 3);
 }
 
 void	op_rr(t_process *process)
