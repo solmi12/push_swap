@@ -33,6 +33,7 @@ void	op_sa(t_process *process)
 		return ;
 	process->bench.sa++;
 	process->bench.total_ops++;
+	write(1, "sa\n", 3);
 }
 
 void	op_sb(t_process *process)
@@ -41,6 +42,7 @@ void	op_sb(t_process *process)
 		return ;
 	process->bench.sb++;
 	process->bench.total_ops++;
+	write(1, "sb\n", 3);
 }
 
 void	op_ss(t_process *process)
@@ -54,4 +56,5 @@ void	op_ss(t_process *process)
 		return ;
 	process->bench.ss++;
 	process->bench.total_ops++;
+	write(1, "ss\n", 3);
 }
