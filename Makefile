@@ -9,7 +9,10 @@ CFLAGS      = -Wall -Wextra -Werror
 AR          = ar rcs
 
 # Source files
-SRCS        = operations.c \
+SRCS        = swap.c \
+			rvs_rotation.c \
+			rotation.c \
+			push.c \			
 			validate_operations.c \
 			ft_isdigit.c \
 			ft_bzero.c \
