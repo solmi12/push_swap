@@ -41,11 +41,11 @@ double	compute_disorder(t_stack *a)
 
 void	assign_indices(t_stack *a)
 {
-	t_node *current_n;
-	t_node *compare_n;
-	int rank;
-	int i;
-	int j;
+	t_node	*current_n;
+	t_node	*compare_n;
+	int		rank;
+	int		i;
+	int		j;
 
 	if (!a || a->size == 0)
 		return ;
@@ -66,4 +66,3 @@ void	assign_indices(t_stack *a)
 		current_n = current_n->next;
 	}
 }
-
