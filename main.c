@@ -19,7 +19,7 @@ int	main(int argc, char **argv)
 	if (argc < 2)
 		return (0);
 	ft_bzero(&process, sizeof(t_process));
-	if (!fill_stack(&process.a, argc, argv))
+	if (!parse_args(&process, argc, argv))
 	{
 		write(2, "Error\n", 6);
 		free_stack(&process.a);
@@ -27,16 +27,8 @@ int	main(int argc, char **argv)
 	}
 	process.bench.disorder = compute_disorder(&process.a);
 	printf("disorder: %.2f%%\n", process.bench.disorder * 100.0);
-	if (process.bench.disorder < 0.20)
-	{
-		process.bench.strat_name = "Simple";
-		process.bench.complexity = "O(n^2)";
-		simple_sort(&process);
-	}
 	assign_indices(&process.a);
-	process.bench.enabled = 1;
-	process.bench.strat_name = "Simple";
-	process.bench.complexity = "O(n^2)";
+	sort_dispatch(&process);
 	print_benchmark(&process);
 	free_stack(&process.a);
 	free_stack(&process.b);
