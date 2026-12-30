@@ -59,5 +59,17 @@ void	rotate_min_top(t_process *process, int position)
 
 void	simple_sort(t_process *process)
 {
-	
+	int	min_position;
+
+	if (!process || process->a.size <= 1)
+		return ;
+	assign_indices(&process->a);
+	while (process->a.size > 0)
+	{
+		min_position = find_min_position(process);
+		rotate_min_top(process, min_position);
+		op_pb(process);
+	}
+	while (process->b.size > 0)
+		op_pa(process);
 }
