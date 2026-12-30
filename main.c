@@ -27,6 +27,12 @@ int	main(int argc, char **argv)
 	}
 	process.bench.disorder = compute_disorder(&process.a);
 	printf("disorder: %.2f%%\n", process.bench.disorder * 100.0);
+	if (process.bench.disorder < 0.20)
+	{
+		process.bench.strat_name = "Simple";
+		process.bench.complexity = "O(n^2)";
+		simple_sort(&process);
+	}
 	assign_indices(&process.a);
 	process.bench.enabled = 1;
 	process.bench.strat_name = "Simple";
