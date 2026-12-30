@@ -31,7 +31,7 @@ int	main(int argc, char **argv)
 	process.bench.enabled = 1;
 	process.bench.strat_name = "Simple";
 	process.bench.complexity = "O(n^2)";
-	print_bench(&process);
+	print_benchmark(&process);
 	free_stack(&process.a);
 	free_stack(&process.b);
 	return (0);
