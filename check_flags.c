@@ -6,14 +6,13 @@
 /*   By: yichow <yichow@student.42heilbronn.de>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/30 14:44:22 by yichow            #+#    #+#             */
-/*   Updated: 2026/12/30 14:44:23 by yichow           ###   ########.fr       */
+/*   Updated: 2026/12/30 17:05:26 by yichow           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
 #include "push_swap.h"
 
-static int ft_strcmp(const char *s1, const char *s2)
+static int	ft_strcmp(const char *s1, const char *s2)
 {
 	while (*s1 && *s1 == *s2)
 	{
@@ -23,7 +22,7 @@ static int ft_strcmp(const char *s1, const char *s2)
 	return ((unsigned char)*s1 - (unsigned char)*s2);
 }
 
-static int parse_flag(t_process *process, char *arg)
+static int	parse_flag(t_process *process, char *arg)
 {
 	if (arg[0] != '-' || arg[1] != '-')
 		return (0);
@@ -42,10 +41,11 @@ static int parse_flag(t_process *process, char *arg)
 	return (1);
 }
 
-int parse_args(t_process *process, int argc, char **argv)
+int	parse_args(t_process *process, int argc, char **argv)
 {
-	int i;
-	int res;
+	int	i;
+	int	res;
+
 	i = 1;
 	while (i < argc)
 	{
