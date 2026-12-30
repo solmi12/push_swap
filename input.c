@@ -47,7 +47,7 @@ int	valid_number(char *str)
 	return (1);
 }
 
-int	fill_stack(t_stack *a, int argc, char **argv)
+int	fill_stack(t_stack *a, int argc, char **argv, int start_i)
 {
 	int		i;
 	int		j;
@@ -55,12 +55,14 @@ int	fill_stack(t_stack *a, int argc, char **argv)
 	int		value;
 	long	number;
 
-	i = 1;
+	i = start_i;
 	while (i < argc)
 	{
 		c = ft_split(argv[i], ' ');
 		if (!c)
 			return (0);
+		if (!c[0])
+			return (free_split(c), 0);
 		j = 0;
 		while (c[j])
 		{
