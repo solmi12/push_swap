@@ -10,6 +10,8 @@ AR          = ar rcs
 
 # Source files
 SRCS        = swap.c \
+			check_flags.c \
+			sort_strategy.c \
 			rvs_rotation.c \
 			rotation.c \
 			simple_algo.c \
