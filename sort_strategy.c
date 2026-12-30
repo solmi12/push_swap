@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static simple(t_process *process)
+static void	simple(t_process *process)
 {
 	process->bench.strat_name = "Simple";
 	process->bench.complexity = "O(n^2)";
@@ -20,7 +20,7 @@ static simple(t_process *process)
 		simple_sort(process);
 }
 
-static adaptive(t_process *process)
+static void	adaptive(t_process *process)
 {
 	process->bench.strat_name = "Adaptive";
 	if (process->bench.disorder < 0.2)
@@ -31,7 +31,7 @@ static adaptive(t_process *process)
 	}
 }
 
-static medium(t_process *process)
+static void	medium(t_process *process)
 {
 	process->bench.strat_name = "Medium";
 	if ((process->bench.disorder >= 0.2)
@@ -43,7 +43,7 @@ static medium(t_process *process)
 	}
 }
 
-static complex(t_process *process)
+static void	complex(t_process *process)
 {
 	process->bench.strat_name = "Complex";
 	if (process->bench.disorder > 0.5)
