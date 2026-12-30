@@ -69,14 +69,15 @@ typedef struct s_ps
 	int			silent;
 }	t_process;
 
-
+void	sort_dispatch(t_process *process);
+int		parse_args(t_process *process, int argc, char **argv);
 void	print_benchmark(t_process *process);
 void	rotate_min_top(t_process *process, int position);
 void	simple_sort(t_process *process);
 double	compute_disorder(t_stack *a);
 void	assign_indices(t_stack *a);
 int		find_min_position(t_process  *process);
-int		fill_stack(t_stack *a, int argc, char **argv);
+int		fill_stack(t_stack *a, int argc, char **argv, int start_i);
 int		valid_number(char *str);
 int		stack_add_bottom(t_stack *s, int value);
 void	free_stack(t_stack *s);
